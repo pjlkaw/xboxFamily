@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar contribuição | Projeto Família Video Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="main.js" type="module"></script>
 </head>
 <body>
     <header class="topo">
         <a class="logo" href="index.html">Projeto Família Video Game</a>
         <input class="menu-controle" type="checkbox" id="menu-controle">
-        <label class="menu-botao" for="menu-controle">Menu</label>
+        <label class="menu-botao" for="menu-controle"><i class="fa-solid fa-bars"></i> Menu</label>
         <nav class="menu">
             <a href="index.html">Início</a>
             <a href="registrar.html">Registrar contribuição</a>
@@ -20,30 +23,58 @@
 
     <main class="pagina">
         <h1>Registrar contribuição</h1>
-        <p>As contribuições são voluntárias, sem valor mínimo ou máximo.</p>
+        <p>Contribuições voluntárias, sem valor mínimo ou máximo.</p>
+
+        <section class="pix">
+            <h2>Faça o PIX</h2>
+            <p>Escolha como quer usar o código PIX para enviar sua contribuição.</p>
+            <div class="opcoes-pix">
+                <label><input type="radio" name="opcao-pix" value="qrcode" checked> <i class="fa-solid fa-qrcode"></i> QR Code</label>
+                <label><input type="radio" name="opcao-pix" value="codigo"> <i class="fa-regular fa-copy"></i> Copiar código</label>
+            </div>
+            <div id="pix-qrcode" class="painel-pix">
+                <div id="qrcode"></div>
+                <p id="mensagem-qrcode" class="mensagem">Configure o código PIX em main.js para exibir o QR Code.</p>
+            </div>
+            <div id="pix-codigo" class="painel-pix" hidden>
+                <textarea id="codigo-pix" rows="4" readonly placeholder="O código PIX aparecerá aqui após ser configurado em main.js."></textarea>
+                <button id="copiar-pix" type="button" disabled><i class="fa-regular fa-copy"></i> Copiar código PIX</button>
+                <p id="mensagem-copia" class="mensagem"></p>
+            </div>
+        </section>
 
         <form class="formulario">
-            <label for="nome">Nome de quem contribuiu</label>
-            <input id="nome" name="nome" type="text" placeholder="Digite o nome">
+            <h2>Informar contribuição</h2>
+            <label for="valor">Valor enviado</label>
+            <input id="valor" name="valor" type="number" min="0.01" step="0.01" placeholder="Ex.: 50,00" required>
 
-            <label for="valor">Valor depositado</label>
-            <input id="valor" name="valor" type="number" min="0.01" step="0.01" placeholder="Ex.: 50,00">
+            <label for="nome">Quem fez o depósito?</label>
+            <select id="nome" name="nome" required>
+                <option value="">Selecione uma pessoa</option>
+                <option value="Pedro">Pedro</option>
+                <option value="Gustavo">Gustavo</option>
+                <option value="Rodrigo">Rodrigo</option>
+                <option value="Debora">Debora</option>
+                <option value="outro">Outro</option>
+            </select>
+            <input id="outro-nome" name="outroNome" type="text" placeholder="Escreva o nome" hidden>
 
-            <label for="data">Data da contribuição</label>
-            <input id="data" name="data" type="date">
+            <label for="data">Data do depósito</label>
+            <input id="data" name="data" type="date" required>
 
             <label for="mes">Mês de referência</label>
-            <select id="mes" name="mes">
-                <option>Janeiro</option>
-                <option>Fevereiro</option>
-                <option>Março</option>
-                <option>Abril</option>
-                <option>Maio</option>
-                <option>Junho</option>
-                <option>Julho</option>
+            <select id="mes" name="mes" required>
+                <option value="janeiro">Janeiro</option>
+                <option value="fevereiro">Fevereiro</option>
+                <option value="marco">Março</option>
+                <option value="abril">Abril</option>
+                <option value="maio">Maio</option>
+                <option value="junho">Junho</option>
+                <option value="julho">Julho</option>
             </select>
 
-            <button type="submit">Registrar</button>
+            <button type="submit"><i class="fa-solid fa-floppy-disk"></i> Registrar contribuição</button>
+            <p id="mensagem-registro" class="mensagem"></p>
         </form>
     </main>
 </body>

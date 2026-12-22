@@ -1,0 +1,262 @@
+const META_CENTAVOS = 400000;
+const CODIGO_PIX = "";
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzhzUsu1kI-go2ZlW4ujJNEUJUNwMYREO2y0KxTdekX2QrwHRYbR2Egu95Q9RF_232z/exec";
+const MESES = [
+    "janeiro",
+    "fevereiro",
+    "marco",
+    "abril",
+    "maio",
+    "junho",
+    "julho"
+];
+
+const formatarMoeda = (centavos) =>
+    new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    }).format(centavos / 100);
+
+async function carregarContribuicoes() {
+    if (!URL_APPS_SCRIPT) {
+        throw new Error("Configure a URL do Apps Script em main.js.");
+    }
+
+    return new Promise((resolve, reject) => {
+        const callback = `receberContribuicoes${Date.now()}`;
+        const script = document.createElement("script");
+        const url = new URL(URL_APPS_SCRIPT);
+        const timeout = window.setTimeout(() => finalizar(new Error("Tempo esgotado ao carregar a planilha.")), 10000);
+
+        function finalizar(erro, dados) {
+            window.clearTimeout(timeout);
+            delete window[callback];
+            script.remove();
+            if (erro) {
+                reject(erro);
+            } else {
+                resolve(dados);
+            }
+        }
+
+        window[callback] = (dados) => finalizar(null, dados);
+        url.searchParams.set("callback", callback);
+        script.src = url.toString();
+        script.onerror = () => finalizar(new Error("Não foi possível acessar a planilha."));
+        document.head.append(script);
+    });
+}
+
+function carregarInicio(contribuicoes) {
+    const totais = Object.fromEntries(MESES.map((mes) => [mes, 0]));
+    const total = contribuicoes.reduce((soma, item) => soma + item.valorCentavos, 0);
+
+    contribuicoes.forEach((item) => {
+        if (Object.prototype.hasOwnProperty.call(totais, item.mes)) {
+            totais[item.mes] += item.valorCentavos;
+        }
+    });
+
+    document.querySelector("#total-arrecadado").textContent = formatarMoeda(total);
+    document.querySelector("#valor-restante").textContent = formatarMoeda(Math.max(META_CENTAVOS - total, 0));
+    document.querySelector("#porcentagem").textContent = `${Math.floor(total / META_CENTAVOS * 100)}%`;
+    document.querySelector("#barra-progresso").style.width = `${Math.min(total / META_CENTAVOS * 100, 100)}%`;
+    document.querySelector("#total-mensal").textContent = formatarMoeda(total);
+
+    MESES.forEach((mes) => {
+        const linha = document.querySelector(`[data-month="${mes}"]`);
+        linha.querySelector("[data-month-total]").textContent = formatarMoeda(totais[mes]);
+        const detalhes = linha.nextElementSibling.querySelector("[data-month-list]");
+        const contribuicoesDoMes = contribuicoes.filter((item) => item.mes === mes);
+        if (contribuicoesDoMes.length === 0) {
+            detalhes.textContent = "Nenhuma contribuição neste mês.";
+            return;
+        }
+
+        const listaNomes = document.createElement("ul");
+        contribuicoesDoMes.forEach((item) => {
+            const registro = document.createElement("li");
+            registro.textContent = `${item.nome} — ${formatarData(item.data)}`;
+            listaNomes.append(registro);
+        });
+        detalhes.replaceChildren(listaNomes);
+    });
+
+    const botaoDetalhes = document.querySelector("#mostrar-detalhes");
+    botaoDetalhes.addEventListener("click", () => {
+        const linhas = document.querySelectorAll("[data-month-details]");
+        const mostrar = linhas[0].hidden;
+        linhas.forEach((linha) => {
+            linha.hidden = !mostrar;
+        });
+    });
+}
+
+function formatarData(data) {
+    const [ano, mes, dia] = data.split("-");
+    return `${dia}/${mes}/${ano}`;
+}
+
+function carregarMovimentacoes(contribuicoes) {
+    const corpo = document.querySelector("#lista-movimentacoes");
+    const total = contribuicoes.reduce((soma, item) => soma + item.valorCentavos, 0);
+    document.querySelector("#total-movimentacoes").textContent = formatarMoeda(total);
+
+    if (contribuicoes.length === 0) {
+        corpo.innerHTML = '<tr><td colspan="2">Nenhuma contribuição registrada.</td></tr>';
+        return;
+    }
+
+    corpo.replaceChildren();
+    [...contribuicoes].reverse().forEach((item) => {
+        const linha = document.createElement("tr");
+        const valor = document.createElement("td");
+        const botao = document.createElement("button");
+        const detalhes = document.createElement("tr");
+        const detalhesCelula = document.createElement("td");
+
+        valor.textContent = formatarMoeda(item.valorCentavos);
+        botao.className = "botao-info";
+        botao.type = "button";
+        botao.title = "Mostrar nome e data";
+        botao.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+        detalhes.className = "detalhes-mes";
+        detalhes.hidden = true;
+        detalhesCelula.colSpan = 2;
+        detalhesCelula.textContent = `${item.nome} — ${formatarData(item.data)}`;
+        detalhes.append(detalhesCelula);
+        linha.append(valor, document.createElement("td"));
+        linha.lastElementChild.append(botao);
+        botao.addEventListener("click", () => {
+            detalhes.hidden = !detalhes.hidden;
+        });
+        corpo.append(linha, detalhes);
+    });
+}
+
+function prepararFormulario() {
+    const formulario = document.querySelector(".formulario");
+    if (!formulario) {
+        return;
+    }
+
+    const nomeSelect = document.querySelector("#nome");
+    const outroNome = document.querySelector("#outro-nome");
+    const dataInput = document.querySelector("#data");
+    const mesSelect = document.querySelector("#mes");
+    const dataAtual = new Date();
+    dataInput.value = new Date(dataAtual.getTime() - dataAtual.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 10);
+    if (dataAtual.getMonth() < MESES.length) {
+        mesSelect.value = MESES[dataAtual.getMonth()];
+    }
+
+    const iframe = document.createElement("iframe");
+    iframe.name = "salvar-contribuicao";
+    iframe.hidden = true;
+    document.body.append(iframe);
+    let salvando = false;
+
+    iframe.addEventListener("load", () => {
+        if (!salvando) {
+            return;
+        }
+        salvando = false;
+        document.querySelector("#mensagem-registro").textContent = "Contribuição enviada para a planilha.";
+        formulario.reset();
+        const agora = new Date();
+        dataInput.value = new Date(agora.getTime() - agora.getTimezoneOffset() * 60000)
+            .toISOString()
+            .slice(0, 10);
+        outroNome.hidden = true;
+        outroNome.required = false;
+        if (new Date().getMonth() < MESES.length) {
+            mesSelect.value = MESES[new Date().getMonth()];
+        }
+    });
+
+    formulario.action = URL_APPS_SCRIPT || "#";
+    formulario.method = "post";
+    formulario.target = iframe.name;
+    formulario.addEventListener("submit", (evento) => {
+        if (!URL_APPS_SCRIPT) {
+            evento.preventDefault();
+            document.querySelector("#mensagem-registro").textContent = "Configure a URL do Apps Script em main.js antes de registrar.";
+            return;
+        }
+        salvando = true;
+        document.querySelector("#mensagem-registro").textContent = "Enviando contribuição...";
+    });
+
+    nomeSelect.addEventListener("change", () => {
+        outroNome.hidden = nomeSelect.value !== "outro";
+        outroNome.required = !outroNome.hidden;
+    });
+
+    dataInput.addEventListener("change", () => {
+        const indiceMes = Number(dataInput.value.slice(5, 7)) - 1;
+        if (indiceMes >= 0 && indiceMes < MESES.length) {
+            mesSelect.value = MESES[indiceMes];
+        }
+    });
+
+}
+
+function prepararPix() {
+    const codigo = document.querySelector("#codigo-pix");
+    if (!codigo) {
+        return;
+    }
+
+    const configurado = CODIGO_PIX.trim().length > 0;
+    const botaoCopiar = document.querySelector("#copiar-pix");
+    const qrCode = document.querySelector("#qrcode");
+
+    if (configurado) {
+        codigo.value = CODIGO_PIX;
+        botaoCopiar.disabled = false;
+        document.querySelector("#mensagem-qrcode").textContent = "";
+        new QRCode(qrCode, { text: CODIGO_PIX, width: 190, height: 190 });
+    }
+
+    document.querySelectorAll('input[name="opcao-pix"]').forEach((opcao) => {
+        opcao.addEventListener("change", () => {
+            const usarQrCode = opcao.value === "qrcode" && opcao.checked;
+            document.querySelector("#pix-qrcode").hidden = !usarQrCode;
+            document.querySelector("#pix-codigo").hidden = usarQrCode;
+        });
+    });
+
+    botaoCopiar.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(CODIGO_PIX);
+        document.querySelector("#mensagem-copia").textContent = "Código PIX copiado.";
+    });
+}
+
+const paginaInicio = document.querySelector("#total-arrecadado");
+const paginaMovimentacoes = document.querySelector("#lista-movimentacoes");
+
+if (paginaInicio || paginaMovimentacoes) {
+    carregarContribuicoes()
+        .then((contribuicoes) => {
+            if (paginaInicio) {
+                carregarInicio(contribuicoes);
+            }
+            if (paginaMovimentacoes) {
+                carregarMovimentacoes(contribuicoes);
+            }
+        })
+        .catch((erro) => {
+            console.error(erro);
+            const mensagem = document.querySelector("#mensagem-inicio, #mensagem-movimentacoes");
+            if (mensagem) {
+                mensagem.textContent = URL_APPS_SCRIPT
+                    ? "Não foi possível carregar as contribuições da planilha."
+                    : "Configure a URL do Apps Script em main.js para carregar as contribuições.";
+            }
+        });
+}
+
+prepararFormulario();
+prepararPix();

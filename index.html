@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projeto Família Video Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script src="main.js" type="module"></script>
 </head>
 <body>
     <header class="topo">
         <a class="logo" href="index.html">Projeto Família Video Game</a>
         <input class="menu-controle" type="checkbox" id="menu-controle">
-        <label class="menu-botao" for="menu-controle">Menu</label>
+        <label class="menu-botao" for="menu-controle"><i class="fa-solid fa-bars"></i> Menu</label>
         <nav class="menu">
             <a href="index.html">Início</a>
             <a href="registrar.html">Registrar contribuição</a>
@@ -25,16 +27,21 @@
         <section class="resumo">
             <h2>Meta total: R$ 4.000,00</h2>
             <p>Prazo previsto: julho · Meta mensal de referência: R$ 572,00</p>
-            <p>Total arrecadado: <strong>R$ 0,00</strong></p>
-            <p>Falta para a meta: <strong>R$ 4.000,00</strong></p>
-            <p>Progresso: <strong>0%</strong></p>
+            <p>Total arrecadado: <strong id="total-arrecadado">R$ 0,00</strong></p>
+            <p>Falta para a meta: <strong id="valor-restante">R$ 4.000,00</strong></p>
+            <p>Progresso: <strong id="porcentagem">0%</strong></p>
             <div class="barra">
-                <div class="progresso"></div>
+                <div class="progresso" id="barra-progresso"></div>
             </div>
         </section>
 
         <section>
-            <h2>Histórico</h2>
+            <div class="titulo-tabela">
+                <h2>Histórico mensal</h2>
+                <button class="botao-info" id="mostrar-detalhes" type="button" title="Mostrar nomes e datas">
+                    <i class="fa-solid fa-circle-info"></i>
+                </button>
+            </div>
             <table>
                 <thead>
                     <tr>
@@ -43,18 +50,26 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td>Janeiro</td><td>R$ 0,00</td></tr>
-                    <tr><td>Fevereiro</td><td>R$ 0,00</td></tr>
-                    <tr><td>Março</td><td>R$ 0,00</td></tr>
-                    <tr><td>Abril</td><td>R$ 0,00</td></tr>
-                    <tr><td>Maio</td><td>R$ 0,00</td></tr>
-                    <tr><td>Junho</td><td>R$ 0,00</td></tr>
-                    <tr><td>Julho</td><td>R$ 0,00</td></tr>
+                    <tr data-month="janeiro"><td>Janeiro</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
+                    <tr data-month="fevereiro"><td>Fevereiro</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
+                    <tr data-month="marco"><td>Março</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
+                    <tr data-month="abril"><td>Abril</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
+                    <tr data-month="maio"><td>Maio</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
+                    <tr data-month="junho"><td>Junho</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
+                    <tr data-month="julho"><td>Julho</td><td data-month-total>R$ 0,00</td></tr>
+                    <tr class="detalhes-mes" data-month-details hidden><td colspan="2" data-month-list></td></tr>
                 </tbody>
                 <tfoot>
-                    <tr><th>Total</th><th>R$ 0,00</th></tr>
+                    <tr><th>Total</th><th id="total-mensal">R$ 0,00</th></tr>
                 </tfoot>
             </table>
+            <p class="mensagem" id="mensagem-inicio"></p>
         </section>
     </main>
 </body>
