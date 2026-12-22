@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f4;
+    color: #202820;
+    font-family: Arial, sans-serif;
+}
+
+.topo {
+    position: relative;
+    padding: 18px max(20px, calc((100% - 900px) / 2));
+    background: #173b29;
+    color: white;
+}
+
+.logo {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu-controle {
+    display: none;
+}
+
+.menu-botao {
+    float: right;
+    cursor: pointer;
+}
+
+.menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+
+.menu-controle:checked ~ .menu {
+    max-height: 140px;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 0 0;
+    color: white;
+    text-decoration: none;
+}
+
+.pagina {
+    width: min(900px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+h2 {
+    margin-top: 28px;
+}
+
+.resumo,
+table,
+.formulario {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.resumo {
+    padding: 20px;
+    border-radius: 8px;
+    background: white;
+}
+
+.resumo h2 {
+    margin-top: 0;
+}
+
+.barra {
+    height: 12px;
+    border-radius: 8px;
+    background: #dce4dd;
+}
+
+.progresso {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #438a56;
+}
+
+table {
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #dce4dd;
+    text-align: left;
+}
+
+th {
+    background: #e8eee9;
+}
+
+.formulario {
+    display: grid;
+    max-width: 500px;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 8px;
+    background: white;
+}
+
+.formulario input,
+.formulario select,
+.formulario button {
+    min-height: 40px;
+    padding: 8px;
+    font: inherit;
+}
+
+.formulario button {
+    margin-top: 8px;
+    border: 0;
+    border-radius: 4px;
+    background: #2f7544;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .topo {
+        padding: 18px 16px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    th,
+    td {
+        padding: 9px 6px;
+        font-size: 14px;
+    }
+}
