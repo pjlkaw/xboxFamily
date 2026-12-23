@@ -11,9 +11,10 @@ const MESES = [
     "julho"
 ];
 
-if (CODIGO_PIX) {
-    document.getElementById("pix").style.pointerEvents = "auto";
-    document.getElementById("pix").style.opacity = "1";
+const secaoPix = document.getElementById("pix");
+if (CODIGO_PIX && secaoPix) {
+    secaoPix.style.pointerEvents = "auto";
+    secaoPix.style.opacity = "1";
 }
 
 const formatarMoeda = (centavos) =>
