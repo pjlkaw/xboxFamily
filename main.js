@@ -1,5 +1,5 @@
 const META_CENTAVOS = 400000;
-const CODIGO_PIX = "";
+const CODIGO_PIX = "00020101021126950014BR.GOV.BCB.PIX2573pix-qr.mercadopago.com/instore/ol/v2/A5AZM9tsWVmVVqOYtOmq3QMIUYy2bM9BzcL35204000053039865802BR5904Deby6009SAO PAULO62080504mpis6304B995";
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzhzUsu1kI-go2ZlW4ujJNEUJUNwMYREO2y0KxTdekX2QrwHRYbR2Egu95Q9RF_232z/exec";
 const MESES = [
     "janeiro",
