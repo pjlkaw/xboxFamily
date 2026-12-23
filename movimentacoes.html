@@ -3,31 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movimentações | Projeto Família Video Game</title>
+    <title>Histórico | Xbox da Família</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script src="main.js" type="module"></script>
 </head>
 <body>
     <header class="topo">
-        <a class="logo" href="index.html">Projeto Família Video Game</a>
-        <input class="menu-controle" type="checkbox" id="menu-controle">
-        <label class="menu-botao" for="menu-controle"><i class="fa-solid fa-bars"></i> Menu</label>
-        <nav class="menu">
-            <a href="index.html">Início</a>
-            <a href="registrar.html">Registrar contribuição</a>
-            <a href="movimentacoes.html">Movimentações</a>
+        <a class="marca" href="index.html">
+            <span class="marca-icone"><i class="fa-brands fa-xbox"></i></span>
+        </a>
+        <nav class="navegacao">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="registrar.html"><i class="fa-solid fa-circle-plus"></i> Contribuir</a>
+            <a class="ativo" href="movimentacoes.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
         </nav>
     </header>
+    <a class="botao-flutuante" href="registrar.html" title="Contribuir">
+        <i class="fa-solid fa-plus"></i>
+    </a>
 
     <main class="pagina">
+        <p class="chamada"><i class="fa-solid fa-clock-rotate-left"></i> ACOMPANHE A ARRECADAÇÃO</p>
         <h1>Movimentações</h1>
         <p>Valores ficam visíveis na lista. Clique no ícone de informação para ver o nome e a data.</p>
         <table>
             <thead>
                 <tr>
-                    <th>Valor arrecadado</th>
-                    <th><i class="fa-solid fa-circle-info"></i></th>
+                    <th><i class="fa-solid fa-coins"></i> Valor arrecadado</th>
+                    <th><i class="fa-solid fa-circle-info"></i> Detalhes</th>
                 </tr>
             </thead>
             <tbody id="lista-movimentacoes">

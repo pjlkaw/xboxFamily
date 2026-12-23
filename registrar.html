@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar contribuição | Projeto Família Video Game</title>
+    <title>Contribuir | Xbox da Família</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -11,30 +11,29 @@
 </head>
 <body>
     <header class="topo">
-        <a class="logo" href="index.html">Projeto Família Video Game</a>
-        <input class="menu-controle" type="checkbox" id="menu-controle">
-        <label class="menu-botao" for="menu-controle"><i class="fa-solid fa-bars"></i> Menu</label>
-        <nav class="menu">
-            <a href="index.html">Início</a>
-            <a href="registrar.html">Registrar contribuição</a>
-            <a href="movimentacoes.html">Movimentações</a>
+        <a class="marca" href="index.html">
+            <span class="marca-icone"><i class="fa-brands fa-xbox"></i></span>
+        </a>
+        <nav class="navegacao">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+            <a class="ativo" href="registrar.html"><i class="fa-solid fa-circle-plus"></i> Contribuir</a>
+            <a href="movimentacoes.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
         </nav>
     </header>
 
-    <main class="pagina">
-        <h1>Registrar contribuição</h1>
-        <p>Contribuições voluntárias, sem valor mínimo ou máximo.</p>
 
-        <section class="pix">
-            <h2>Faça o PIX</h2>
-            <p>Escolha como quer usar o código PIX para enviar sua contribuição.</p>
+    <main class="pagina">
+        <p class="chamada"><i class="fa-solid fa-circle-plus"></i> CONTRIBUIÇÃO PARA A META</p>
+
+        <section class="pix" id="pix">
+            <h2><i class="fa-brands fa-pix"></i> Faça o PIX</h2>
             <div class="opcoes-pix">
                 <label><input type="radio" name="opcao-pix" value="qrcode" checked> <i class="fa-solid fa-qrcode"></i> QR Code</label>
                 <label><input type="radio" name="opcao-pix" value="codigo"> <i class="fa-regular fa-copy"></i> Copiar código</label>
             </div>
             <div id="pix-qrcode" class="painel-pix">
                 <div id="qrcode"></div>
-                <p id="mensagem-qrcode" class="mensagem">Configure o código PIX em main.js para exibir o QR Code.</p>
+                <p id="mensagem-qrcode" class="mensagem">Aguardando chave pix....</p>
             </div>
             <div id="pix-codigo" class="painel-pix" hidden>
                 <textarea id="codigo-pix" rows="4" readonly placeholder="O código PIX aparecerá aqui após ser configurado em main.js."></textarea>
@@ -43,12 +42,13 @@
             </div>
         </section>
 
+
         <form class="formulario">
-            <h2>Informar contribuição</h2>
-            <label for="valor">Valor enviado</label>
+            <h2><i class="fa-solid fa-receipt"></i> Informar contribuição</h2>
+            <label for="valor"><i class="fa-solid fa-coins"></i> Valor enviado</label>
             <input id="valor" name="valor" type="number" min="0.01" step="0.01" placeholder="Ex.: 50,00" required>
 
-            <label for="nome">Quem fez o depósito?</label>
+            <label for="nome"><i class="fa-solid fa-user"></i> Quem fez o depósito?</label>
             <select id="nome" name="nome" required>
                 <option value="">Selecione uma pessoa</option>
                 <option value="Pedro">Pedro</option>
@@ -59,10 +59,10 @@
             </select>
             <input id="outro-nome" name="outroNome" type="text" placeholder="Escreva o nome" hidden>
 
-            <label for="data">Data do depósito</label>
+            <label for="data"><i class="fa-regular fa-calendar"></i> Data do depósito</label>
             <input id="data" name="data" type="date" required>
 
-            <label for="mes">Mês de referência</label>
+            <label for="mes"><i class="fa-solid fa-calendar-days"></i> Mês de referência</label>
             <select id="mes" name="mes" required>
                 <option value="janeiro">Janeiro</option>
                 <option value="fevereiro">Fevereiro</option>

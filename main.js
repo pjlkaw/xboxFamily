@@ -11,6 +11,11 @@ const MESES = [
     "julho"
 ];
 
+if (CODIGO_PIX) {
+    document.getElementById("pix").style.pointerEvents = "auto";
+    document.getElementById("pix").style.opacity = "1";
+}
+
 const formatarMoeda = (centavos) =>
     new Intl.NumberFormat("pt-BR", {
         style: "currency",

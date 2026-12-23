@@ -3,41 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto Família Video Game</title>
+    <title>Xbox da Família</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script src="main.js" type="module"></script>
 </head>
 <body>
     <header class="topo">
-        <a class="logo" href="index.html">Projeto Família Video Game</a>
-        <input class="menu-controle" type="checkbox" id="menu-controle">
-        <label class="menu-botao" for="menu-controle"><i class="fa-solid fa-bars"></i> Menu</label>
-        <nav class="menu">
-            <a href="index.html">Início</a>
-            <a href="registrar.html">Registrar contribuição</a>
-            <a href="movimentacoes.html">Movimentações</a>
+        <a class="marca" href="index.html">
+            <span class="marca-icone"><i class="fa-brands fa-xbox"></i></span>
+        </a>
+        <nav class="navegacao">
+            <a class="ativo" href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="registrar.html"><i class="fa-solid fa-circle-plus"></i> Contribuir</a>
+            <a href="movimentacoes.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
         </nav>
     </header>
+    <a class="botao-flutuante" href="registrar.html" title="Contribuir">
+        <i class="fa-solid fa-plus"></i>
+    </a>
 
     <main class="pagina">
-        <h1>Uma meta para curtir em família</h1>
-        <p>Vamos juntar dinheiro para comprar um Xbox, dois controles, três jogos e um ano de Game Pass.</p>
+        <p class="chamada"><i class="fa-solid fa-flag-checkered"></i> NOSSA META PARA 2027</p>
+
+
+        <ul class="lista-meta">
+            <li>
+                <span class="icone-meta"><i class="fa-brands fa-xbox"></i></span>
+                <span class="detalhe-meta"><strong>1</strong><small>Xbox</small></span>
+            </li>
+            <li>
+                <span class="icone-meta"><i class="fa-solid fa-gamepad"></i></span>
+                <span class="detalhe-meta"><strong>2</strong><small>Controles</small></span>
+            </li>
+            <li>
+                <span class="icone-meta"><i class="fa-solid fa-dice"></i></span>
+                <span class="detalhe-meta"><strong>3</strong><small>Jogos</small></span>
+            </li>
+            <li>
+                <span class="icone-meta"><i class="fa-solid fa-star"></i></span>
+                <span class="detalhe-meta"><strong>1 ano</strong><small>Game Pass</small></span>
+            </li>
+        </ul>
 
         <section class="resumo">
-            <h2>Meta total: R$ 4.000,00</h2>
-            <p>Prazo previsto: julho · Meta mensal de referência: R$ 572,00</p>
+            <h2></i> Meta total <strong>R$ 4.000,00</strong></h2>
             <p>Total arrecadado: <strong id="total-arrecadado">R$ 0,00</strong></p>
             <p>Falta para a meta: <strong id="valor-restante">R$ 4.000,00</strong></p>
-            <p>Progresso: <strong id="porcentagem">0%</strong></p>
+            <p><i class="fa-solid fa-chart-simple"></i> Progresso: <strong id="porcentagem">0%</strong></p>
             <div class="barra">
                 <div class="progresso" id="barra-progresso"></div>
             </div>
+            <p class="prazo"> Mês: julho · Meta mensal: R$ 572,00</p>
         </section>
 
         <section>
             <div class="titulo-tabela">
-                <h2>Histórico mensal</h2>
+                <h2><i class="fa-solid fa-calendar-days"></i> Histórico mensal</h2>
                 <button class="botao-info" id="mostrar-detalhes" type="button" title="Mostrar nomes e datas">
                     <i class="fa-solid fa-circle-info"></i>
                 </button>
