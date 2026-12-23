@@ -129,8 +129,8 @@ body::before {
     right: 26px;
     bottom: 26px;
     display: grid;
-    width: 20px;
-    height: 20px;
+    width: 52px;
+    height: 52px;
     place-items: center;
     border-radius: 50%;
     background: var(--painel-claro);
@@ -406,6 +406,8 @@ tfoot th {
 .formulario button,
 .painel-pix textarea,
 .painel-pix button {
+    width: 100%;
+    min-width: 0;
     min-height: 42px;
     padding: 9px 11px;
     border: 1px solid var(--borda);
@@ -488,6 +490,23 @@ tfoot th {
     font-size: 14px;
 }
 
+@media (max-width: 760px) {
+    .lista-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina {
+        width: min(100% - 32px, 620px);
+        margin-top: 32px;
+    }
+
+    .resumo,
+    .pix,
+    .formulario {
+        padding: 20px;
+    }
+}
+
 @media (max-width: 500px) {
     .topo {
         gap: 12px;
@@ -506,6 +525,7 @@ tfoot th {
 
     .navegacao {
         width: 100%;
+        flex-wrap: nowrap;
         justify-content: center;
         gap: 4px;
     }
@@ -514,16 +534,17 @@ tfoot th {
         flex: 1;
         min-height: 40px;
         justify-content: center;
-        gap: 6px;
-        padding: 0 5px;
+        gap: 5px;
+        padding: 0 4px;
         font-size: 12px;
+        white-space: nowrap;
     }
 
     .botao-flutuante {
-        right: 18px;
-        bottom: 18px;
-        width: 54px;
-        height: 54px;
+        right: 14px;
+        bottom: 14px;
+        width: 48px;
+        height: 48px;
     }
 
     .lista-meta {
@@ -533,6 +554,7 @@ tfoot th {
     }
 
     .lista-meta li {
+        min-width: 0;
         min-height: 76px;
         gap: 10px;
         padding: 12px;
@@ -552,6 +574,7 @@ tfoot th {
     .resumo h2 > strong {
         width: 100%;
         margin-left: 30px;
+        font-size: 22px;
     }
 
     .resumo .prazo span {
@@ -573,7 +596,21 @@ tfoot th {
 
     th,
     td {
-        padding: 11px 9px;
-        font-size: 14px;
+        padding: 10px 7px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .navegacao a {
+        gap: 4px;
+        padding: 0 2px;
+        font-size: 11px;
+    }
+
+    .lista-meta li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 }
