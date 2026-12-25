@@ -99,8 +99,19 @@ function carregarInicio(contribuicoes) {
 }
 
 function formatarData(data) {
-    const [ano, mes, dia] = data.split("-");
-    return `${dia}/${mes}/${ano}`;
+    const dataISO = String(data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (dataISO) {
+        return `${dataISO[3]}/${dataISO[2]}/${dataISO[1]}`;
+    }
+
+    const dataConvertida = new Date(data);
+    if (Number.isNaN(dataConvertida.getTime())) {
+        return String(data);
+    }
+
+    return new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo"
+    }).format(dataConvertida);
 }
 
 function carregarMovimentacoes(contribuicoes) {
