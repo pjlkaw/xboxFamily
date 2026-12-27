@@ -445,6 +445,11 @@ tfoot th {
     background: var(--verde-claro);
 }
 
+.formulario button:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
 .painel-pix textarea {
     width: 100%;
     resize: vertical;
@@ -488,6 +493,40 @@ tfoot th {
 .mensagem {
     color: var(--texto-suave);
     font-size: 14px;
+}
+
+.mensagem-registro {
+    position: fixed;
+    z-index: 20;
+    top: 20px;
+    right: 20px;
+    width: min(420px, calc(100vw - 40px));
+    margin: 0;
+    padding: 16px 20px;
+    transform: translateX(calc(100% + 24px));
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--verde-claro);
+    border-radius: 6px;
+    background: var(--painel);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, .45);
+    color: var(--texto);
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+}
+
+.mensagem-registro.visivel {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.mensagem-registro.erro {
+    border-left-color: #e36363;
+}
+
+.mensagem-registro.enviando {
+    border-left-color: #e5b94b;
 }
 
 @media (max-width: 760px) {
@@ -545,6 +584,13 @@ tfoot th {
         bottom: 14px;
         width: 48px;
         height: 48px;
+    }
+
+    .mensagem-registro {
+        top: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        padding: 14px 16px;
     }
 
     .lista-meta {

@@ -82,7 +82,7 @@ function carregarInicio(contribuicoes) {
         const listaNomes = document.createElement("ul");
         contribuicoesDoMes.forEach((item) => {
             const registro = document.createElement("li");
-            registro.textContent = `${item.nome} — ${formatarData(item.data)}`;
+            registro.textContent = `${formatarMoeda(item.valorCentavos)} — ${item.nome} — ${formatarData(item.data)}`;
             listaNomes.append(registro);
         });
         detalhes.replaceChildren(listaNomes);
@@ -173,14 +173,37 @@ function prepararFormulario() {
     iframe.name = "salvar-contribuicao";
     iframe.hidden = true;
     document.body.append(iframe);
+    const botaoRegistro = formulario.querySelector('button[type="submit"]');
+    const mensagemRegistro = document.querySelector("#mensagem-registro");
+    const textoBotaoOriginal = botaoRegistro.innerHTML;
     let salvando = false;
+    let bloqueioConcluido = false;
+    let tempoLimiteEnvio;
+    let tempoAviso;
+
+    function mostrarAviso(texto, tipo) {
+        window.clearTimeout(tempoAviso);
+        mensagemRegistro.textContent = texto;
+        mensagemRegistro.className = `mensagem mensagem-registro ${tipo} visivel`;
+        tempoAviso = window.setTimeout(() => {
+            mensagemRegistro.classList.remove("visivel");
+        }, 4500);
+    }
+
+    function liberarBotaoSePronto() {
+        if (!salvando && bloqueioConcluido) {
+            botaoRegistro.disabled = false;
+            botaoRegistro.innerHTML = textoBotaoOriginal;
+        }
+    }
 
     iframe.addEventListener("load", () => {
         if (!salvando) {
             return;
         }
         salvando = false;
-        document.querySelector("#mensagem-registro").textContent = "Contribuição enviada para a planilha.";
+        window.clearTimeout(tempoLimiteEnvio);
+        mostrarAviso("Contribuição registrada com sucesso!", "sucesso");
         formulario.reset();
         const agora = new Date();
         dataInput.value = new Date(agora.getTime() - agora.getTimezoneOffset() * 60000)
@@ -191,6 +214,7 @@ function prepararFormulario() {
         if (new Date().getMonth() < MESES.length) {
             mesSelect.value = MESES[new Date().getMonth()];
         }
+        liberarBotaoSePronto();
     });
 
     formulario.action = URL_APPS_SCRIPT || "#";
@@ -199,11 +223,34 @@ function prepararFormulario() {
     formulario.addEventListener("submit", (evento) => {
         if (!URL_APPS_SCRIPT) {
             evento.preventDefault();
-            document.querySelector("#mensagem-registro").textContent = "Configure a URL do Apps Script em main.js antes de registrar.";
+            mostrarAviso("Configure a URL do Apps Script antes de registrar.", "erro");
             return;
         }
+
+        if (salvando || botaoRegistro.disabled) {
+            evento.preventDefault();
+            return;
+        }
+
         salvando = true;
-        document.querySelector("#mensagem-registro").textContent = "Enviando contribuição...";
+        bloqueioConcluido = false;
+        botaoRegistro.disabled = true;
+        botaoRegistro.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+        mostrarAviso("Enviando contribuição...", "enviando");
+
+        window.setTimeout(() => {
+            bloqueioConcluido = true;
+            liberarBotaoSePronto();
+        }, 3500);
+
+        tempoLimiteEnvio = window.setTimeout(() => {
+            if (!salvando) {
+                return;
+            }
+            salvando = false;
+            mostrarAviso("Não foi possível confirmar o envio. Confira o histórico antes de tentar novamente.", "erro");
+            liberarBotaoSePronto();
+        }, 20000);
     });
 
     nomeSelect.addEventListener("change", () => {
